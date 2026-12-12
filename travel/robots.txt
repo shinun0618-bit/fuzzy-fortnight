@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://shinun0618-bit.github.io/travel/sitemap.xml
+Sitemap: https://shinun0618-bit.github.io/fuzzy-fortnight/travel/sitemap.xml

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후쿠오카 여행 경비 계산 — 항공·숙소·식비 한 번에 | MONOGRID</title>
+<meta name="description" content="후쿠오카 3박4일, 2인 4성 기준 약 1,424,000원. 인원·숙박·숙소 등급을 바꿔 바로 계산하세요.">
+<link rel="canonical" href="https://shinun0618-bit.github.io/travel/fukuoka/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="후쿠오카 여행 경비 계산 — 항공·숙소·식비 한 번에 | MONOGRID">
+<meta property="og:description" content="후쿠오카 3박4일, 2인 4성 기준 약 1,424,000원. 인원·숙박·숙소 등급을 바꿔 바로 계산하세요.">
+<meta property="og:image" content="https://shinun0618-bit.github.io/travel/assets/og-fukuoka.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "이 금액 그대로 예약되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력한 값과 공개 요금대의 가운데 값으로 더한 추정치입니다. 실제 결제 금액은 날짜·항공사·객실·환율에 따라 달라지고, 예약 화면의 가격이 항상 우선합니다."}}, {"@type": "Question", "name": "숙소는 몇 실로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "2인 1실 기준입니다. 3인은 2실, 5인은 3실처럼 홀수 인원은 올림 처리합니다. 1인 여행은 1실로 계산합니다."}}, {"@type": "Question", "name": "식비와 교통비는 어떻게 잡았나요?", "acceptedAnswer": {"@type": "Answer", "text": "식비는 1인 1일 기준 간단 24,000원, 보통 38,000원, 맛집 60,000원입니다. 현지 교통비는 1인 1일 7,000원으로 고정했습니다."}}, {"@type": "Question", "name": "환율은 언제 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026-12-12 00:02 UTC 기준 USD/KRW 1325.49입니다. 달러로 표시되는 상품은 이 값으로 환산했습니다."}}]}
+</script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast__in">
+    <a class="mast__brand" href="../index.html"><b>MONOGRID</b><span>/ TRAVEL BUDGET</span></a>
+    <p class="mast__meta">기준 2026-12-12 · 추정치</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="kicker">TRIP BUDGET — 03 / FUKUOKA</p>
+    <h1>후쿠오카 여행 경비,<br><em>얼마면 갈까?</em></h1>
+    <p class="sub">후쿠오카는 비행시간이 짧아 1박 2일도 성립하는 도시입니다. 항공과 숙소가 모두 낮아 5개 도시 중 총액이 가장 작게 나옵니다.</p>
+    <p class="lead-note">항공·숙소·식비·티켓을 한 화면에서 더하고 나눕니다. 아래 숫자는 실시간 최저가가 아니라 2026-12-12에 확인한 공개 요금대의 가운데 값입니다.</p>
+  </section>
+
+  <nav class="wrap" aria-label="도시 선택">
+    <div class="cities"><a href="../tokyo/index.html"><i>01</i>도쿄</a><a href="../osaka/index.html"><i>02</i>오사카</a><a href="../fukuoka/index.html" aria-current="page"><i>03</i>후쿠오카</a><a href="../bangkok/index.html"><i>04</i>방콕</a><a href="../danang/index.html"><i>05</i>다낭</a></div>
+  </nav>
+
+  <div class="wrap app">
+    <form id="calc" class="form" novalidate>
+      <fieldset class="fieldset">
+        <div class="fieldset__hd"><h2>01 — 인원과 기간</h2><span>2인 1실 기준</span></div>
+        <div class="row">
+          <span class="row__lab">인원<small>같은 방을 쓰는 인원이 아니라 함께 가는 총인원</small></span>
+          <span class="stepper" id="people-step">
+            <button type="button" data-d="-" aria-label="인원 줄이기">–</button>
+            <output id="people" aria-live="polite">2</output>
+            <button type="button" data-d="+" aria-label="인원 늘리기">+</button>
+          </span>
+        </div>
+        <div class="row">
+          <span class="row__lab">숙박<small>일수는 숙박 + 1일로 계산합니다</small></span>
+          <span class="stepper" id="nights-step">
+            <button type="button" data-d="-" aria-label="숙박 줄이기">–</button>
+            <output id="nights" aria-live="polite">3</output>
+            <button type="button" data-d="+" aria-label="숙박 늘리기">+</button>
+          </span>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <div class="fieldset__hd"><h2>02 — 숙소</h2><span id="hotel-label">4성 · 1박 195,000원</span></div>
+        <div class="row">
+          <span class="row__lab">등급<small>하카타·텐진 기준. 공항에서 지하철 2정거장이라 이동비가 적다</small></span>
+          <span class="seg" id="hotel-tier">
+            <button type="button" data-v="3" aria-pressed="false">3성</button>
+            <button type="button" data-v="4" aria-pressed="true">4성</button>
+            <button type="button" data-v="5" aria-pressed="false">5성</button>
+          </span>
+        </div>
+        <div class="row">
+          <span class="row__lab">식비<small>1인 1일 · 아침 포함 여부</small></span>
+          <span class="seg" id="food-style">
+            <button type="button" data-v="light" aria-pressed="false">간단</button>
+            <button type="button" data-v="normal" aria-pressed="true">보통</button>
+            <button type="button" data-v="foodie" aria-pressed="false">맛집</button>
+          </span>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <div class="fieldset__hd">
+          <h2>03 — 항공과 현지</h2>
+          <button type="button" class="ghost" id="fill-ref">참고값 채우기</button>
+        </div>
+        <div class="row">
+          <span class="row__lab">항공권<small>1인 왕복 · 인천–후쿠오카 왕복</small></span>
+          <span class="money">
+            <input id="flight" inputmode="numeric" aria-label="항공권 1인 왕복 금액" value="390,000">
+            <span>원</span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="row__lab">티켓·액티비티<small>1인 합계 · 입장권·투어·패스</small></span>
+          <span class="money">
+            <input id="ticket" inputmode="numeric" aria-label="티켓 액티비티 1인 금액" value="55000">
+            <span>원</span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="row__lab">쇼핑·기타<small>1인 합계 · 기념품·면세 등</small></span>
+          <span class="money">
+            <input id="other" inputmode="numeric" aria-label="쇼핑 기타 1인 금액" value="0">
+            <span>원</span>
+          </span>
+        </div>
+        <p class="lead-note">현지 교통비는 1인 1일 7,000원으로 고정 계산합니다.</p>
+      </fieldset>
+
+      <aside class="note">
+        <p class="kicker">MEMO — 후쿠오카</p>
+        <p class="body">하카타·텐진 밖으로 나가면 같은 등급이 20% 이상 싸진다.</p>
+        <dl>
+          <div><dt>환율</dt><dd>1,325.49원/$</dd></div>
+          <div><dt>기준일</dt><dd>2026-12-12</dd></div>
+          <div><dt>객실</dt><dd>2인 1실</dd></div>
+        </dl>
+      </aside>
+    </form>
+
+    <aside class="result" aria-label="계산 결과">
+      <div class="result__hd"><b>ESTIMATE</b><span><span id="city-name">후쿠오카</span> · <span id="nights-label">3박4일</span></span></div>
+      <div class="result__body">
+        <p class="total" id="total" aria-live="polite">0 <small>원</small></p>
+        <p class="split"><span>1인당 <b id="per">0원</b></span><span>1일 <b id="per-day">0원</b></span></p>
+
+        <div class="bars"><div class="bar" id="bar"></div></div>
+        <ul class="legend" id="legend"></ul>
+
+        <p class="insight" id="insight"></p>
+
+        <div class="cta">
+          <a class="btn" href="#" data-aff="hotel"><span class="t">숙소 예약 <em>AFF</em></span><small id="checkin">–</small></a>
+          <a class="btn btn--outline" href="#" data-aff="flight"><span class="t">항공 최저가 <em>AFF</em></span><small>왕복</small></a>
+          <a class="btn btn--outline" href="https://klook.tpo.mx/Xz7gwTak" target="_blank" rel="noopener noreferrer sponsored" data-aff="ticket"><span class="t">입장권·투어 <em>AFF</em></span><small>클룩</small></a>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="ghost" id="copy-link">링크 복사</button>
+          <button type="button" class="ghost" id="save-image">이미지로 저장</button>
+        </div>
+
+        <p class="fine">이 페이지의 예약 링크로 예약하면 사이트 운영자가 수수료를 받습니다. 결제 금액은 달라지지 않습니다. 표시된 금액은 추정치이며 실제 요금은 예약 화면에서 확인하세요.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap sec">
+    <p class="kicker">SANITY CHECK</p>
+    <h2>후쿠오카 3박4일, 조건별 총액</h2>
+    <p>기본 참고값으로 계산한 세 가지 예시입니다. 인원과 숙박을 바꾸면 위 계산기가 다시 계산합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>조건</th><th class="n">총액</th><th class="n">1인당</th></tr></thead>
+        <tbody id="examples"></tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>숙소 등급</th><th class="n">1박 기준(원)</th><th>메모</th></tr></thead>
+        <tbody><tr><td>3성 · 3성·비즈니스</td><td class="n">75,000 ~ 110,000</td><td>계산 기본값 90,000원</td></tr><tr><td>4성 · 4성</td><td class="n">120,000 ~ 180,000</td><td>계산 기본값 148,000원</td></tr><tr><td>5성 · 5성</td><td class="n">210,000 ~ 330,000</td><td>계산 기본값 265,000원</td></tr><tr><td>1인 1일 식비</td><td class="n">24,000 / 38,000 / 60,000</td><td>간단 / 보통 / 맛집</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap sec prep">
+    <p class="kicker">BEFORE YOU GO</p>
+    <h2>후쿠오카 가기 전에 사는 것</h2>
+    <p class="prep-disc"><b>본 페이지의 링크를 통해 구매 시 운영자가 수수료를 제공받습니다.</b> 구매 가격은 달라지지 않습니다.</p>
+    <p>계산기에 안 들어가는 1회성 준비물입니다. 가격은 2026-12-12에 판매처에서 확인한 값이고, 할인·재고에 따라 바뀝니다.</p>
+    <div class="prep-grid"><a class="prep-card" href="https://iryan.kr/t8hhit694z" target="_blank" rel="noopener noreferrer sponsored"><span class="prep-tag">eSIM·유심</span><span class="prep-name">유심사 — 국가별 eSIM·유심</span><span class="prep-note">일본 300원/일부터. 태국·베트남·유럽까지 같은 화면에서 고릅니다.</span><span class="prep-foot"><b>300원~ / 1일</b><i>판매처에서 보기 →</i></span></a><a class="prep-card" href="https://iryan.kr/t8hhit6mzo" target="_blank" rel="noopener noreferrer sponsored"><span class="prep-tag">멀티어댑터</span><span class="prep-name">루베아 45W 5포트 해외 여행용 멀티 어댑터</span><span class="prep-note">돼지코와 충전기를 하나로. C타입 5포트, 45W 고속충전.</span><span class="prep-foot"><b>24,800원</b><i>판매처에서 보기 →</i></span></a><a class="prep-card" href="https://iryan.kr/t8hhit8cpw" target="_blank" rel="noopener noreferrer sponsored"><span class="prep-tag">보조배터리</span><span class="prep-name">스피디 슬림핏 PD 20W 보조배터리 10,000mAh</span><span class="prep-note">기내 반입 기준(100Wh) 안쪽 용량. C타입 케이블 포함.</span><span class="prep-foot"><b>12,990원</b><i>판매처에서 보기 →</i></span></a></div>
+  </section>
+
+  <section class="wrap sec">
+    <p class="kicker">OPEN CHAT</p>
+    <div class="deal">
+      <div class="deal__t">
+        <h2 class="deal__h">여행 준비물·생활 가전 꿀딜 알림방</h2>
+        <p>유심·어댑터·보조배터리 같은 여행 준비물과 생활 가전 할인 소식이 생기면 무료 오픈채팅방에 하나씩 올립니다. 가격을 확인한 것만 올리고, 참여는 무료이며 방은 언제든 나갈 수 있습니다.</p>
+        <span class="deal__note">오늘의 생활·가전 꿀딜 알림방 · 무료 오픈채팅</span>
+      </div>
+      <a class="btn" href="https://open.kakao.com/o/gYoaW70i" target="_blank" rel="noopener">카카오톡으로 꿀딜 받기 →</a>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <p class="kicker">ASK</p>
+    <h2>후쿠오카 여행 경비, 자주 묻는 것</h2>
+    <div class="faq"><details><summary>이 금액 그대로 예약되나요?</summary><p>아니요. 입력한 값과 공개 요금대의 가운데 값으로 더한 추정치입니다. 실제 결제 금액은 날짜·항공사·객실·환율에 따라 달라지고, 예약 화면의 가격이 항상 우선합니다.</p></details><details><summary>숙소는 몇 실로 계산하나요?</summary><p>2인 1실 기준입니다. 3인은 2실, 5인은 3실처럼 홀수 인원은 올림 처리합니다. 1인 여행은 1실로 계산합니다.</p></details><details><summary>식비와 교통비는 어떻게 잡았나요?</summary><p>식비는 1인 1일 기준 간단 24,000원, 보통 38,000원, 맛집 60,000원입니다. 현지 교통비는 1인 1일 7,000원으로 고정했습니다.</p></details><details><summary>환율은 언제 기준인가요?</summary><p>2026-12-12 00:02 UTC 기준 USD/KRW 1325.49입니다. 달러로 표시되는 상품은 이 값으로 환산했습니다.</p></details></div>
+  </section>
+
+  <section class="wrap sec">
+    <p class="kicker">BASIS</p>
+    <h2>숫자의 출처와 한계</h2>
+    <p>항공·숙소·티켓 값은 2026-12-12에 확인한 공개 평균 결제액과 노선대를 바탕으로 만든 <b>추정 범위</b>입니다. 실시간 검색 결과가 아니며, 성수기·주말·항공사에 따라 크게 달라집니다. 계산기는 사용자가 입력한 값을 우선합니다.</p>
+    <ul class="sources">
+      <li>트립닷컴 공개 평균 결제액 $202 · 클룩 $120 · 아비아세일즈 $353 (Travelpayouts 오퍼 페이지, 2026-12-12 확인)</li>
+      <li>환율 USD/KRW 1,325.49 (open.er-api.com, 2026-12-12 00:02 UTC)</li>
+      <li>방일 한국인 2026년 상반기 5,675,100명 · 방한 외래객 1~10월 19,266,268명 (JNTO·한국관광공사)</li>
+    </ul>
+    <p class="disclaimer"><b>금액은 추정치입니다.</b> 항공·숙소·티켓 값은 공개 자료로 만든 범위이며, 예약 화면의 실제 가격이 우선합니다. 숙소·항공·입장권 버튼과 아래 준비물 링크로 결제하면 운영자가 수수료를 받고, 결제 금액은 달라지지 않습니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>MONOGRID / TRAVEL BUDGET</b>
+    <span>계산은 브라우저 안에서만 이루어집니다 · 저장·전송 없음</span>
+  </div>
+  <div class="wrap footnav"><a href="../tokyo/index.html">도쿄</a> · <a href="../osaka/index.html">오사카</a> · <a href="../fukuoka/index.html">후쿠오카</a> · <a href="../bangkok/index.html">방콕</a> · <a href="../danang/index.html">다낭</a> · <a href="https://open.kakao.com/o/gYoaW70i" target="_blank" rel="noopener">생활·가전 꿀딜 알림방</a></div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script>window.__CITY__ = "fukuoka";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
